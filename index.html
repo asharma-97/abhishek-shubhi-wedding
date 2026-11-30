@@ -627,9 +627,11 @@
   <div class="rsvp-backdrop" data-close-rsvp></div>
   <div class="rsvp-card">
     <button class="rsvp-close" type="button" data-close-rsvp aria-label="Close">×</button>
-    <p class="m-eyebrow">Kindly Respond</p>
-    <h2 class="m-title" id="rsvp-modal-title">Will You Be There?</h2>
-    <p class="m-sub">Let us know if you can make it, so we can save you a seat.</p>
+    <div id="rsvp-intro">
+      <p class="m-eyebrow">Kindly Respond</p>
+      <h2 class="m-title" id="rsvp-modal-title">Will You Be There?</h2>
+      <p class="m-sub">Let us know if you can make it, so we can save you a seat.</p>
+    </div>
     <form id="rsvp-form" novalidate>
         <label class="rfld">Your name
           <input type="text" name="name" required autocomplete="name" placeholder="Full name">
@@ -745,6 +747,7 @@
       data.append('message', rsvpForm.elements['message'].value.trim());
       fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data }).then(function(){
         rsvpForm.hidden = true;
+        document.getElementById('rsvp-intro').hidden = true;
         document.getElementById('rsvp-done').hidden = false;
       }).catch(function(){
         status.textContent = 'Something went wrong. Please try again, or message us on WhatsApp.';
